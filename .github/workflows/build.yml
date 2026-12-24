@@ -1,0 +1,43 @@
+
+name: Gold AI Pro (Abo dolf) - Android APK
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+    paths:
+      - 'pubspec.yaml'
+      - 'lib/**'
+      - '.github/workflows/build.yml'
+
+jobs:
+  build:
+    name: Build Gold AI Pro (Abo dolf)
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Download project
+        uses: actions/checkout@v4
+
+      - name: Install Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+
+      - name: Generate Android files
+        run: |
+          flutter create --project-name gold_ai_pro_abo_dolf --org com.abodolf --platforms=android /tmp/gold_ai_pro_abo_dolf
+          cp -R /tmp/gold_ai_pro_abo_dolf/android ./android
+
+      - name: Install dependencies
+        run: flutter pub get
+
+      - name: Build APK
+        run: flutter build apk --release
+
+      - name: Save APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: Gold-AI-Pro-Abo-dolf-APK
+          path: build/app/outputs/flutter-apk/app-release.apk
