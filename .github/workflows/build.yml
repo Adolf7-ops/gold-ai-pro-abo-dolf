@@ -1,4 +1,3 @@
-
 name: Gold AI Pro (Abo dolf) - Android APK
 
 on:
@@ -29,6 +28,7 @@ jobs:
         run: |
           flutter create --project-name gold_ai_pro_abo_dolf --org com.abodolf --platforms=android /tmp/gold_ai_pro_abo_dolf
           cp -R /tmp/gold_ai_pro_abo_dolf/android ./android
+          sed -i '/<application/i\    <uses-permission android:name="android.permission.INTERNET" />' android/app/src/main/AndroidManifest.xml
 
       - name: Install dependencies
         run: flutter pub get
